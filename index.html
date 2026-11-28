@@ -5,191 +5,102 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Gaoxdwqxql | 个人主页</title>
     <link rel="icon" type="image/png" href="/logo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap">
     <style>
-        /* 基础样式 */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #f6f8fc;
+            --card: #ffffff;
+            --border: #e5eaf2;
+            --text: #16213a;
+            --text-muted: #6b7891;
+            --text-faint: #9aa7bd;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-bg: #eff6ff;
+            
+            --danger: #ef4444;
+            --success: #10b981;
+            
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.05);
+            --shadow-hover: 0 15px 35px -10px rgba(0,0,0,0.1);
         }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --card: #1e293b;
+                --border: #334155;
+                --text: #f8fafc;
+                --text-muted: #94a3b8;
+                --text-faint: #64748b;
+                --primary: #60a5fa;
+                --primary-hover: #3b82f6;
+                --primary-bg: rgba(59,130,246,0.15);
+                --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.3);
+                --shadow-hover: 0 15px 35px -10px rgba(0,0,0,0.5);
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
-            font-family: 'Poppins', 'Noto Sans SC', sans-serif;
-            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
-            padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: background 0.5s ease, color 0.3s ease;
+            padding: 40px 20px;
+            transition: background-color 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
         }
-        
-        /* 主题样式 */
-        .theme-light {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            color: #333;
-        }
-        
-        .theme-dark {
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            color: #f5f5f5;
-        }
-        
-        .theme-blue {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            color: #333;
-        }
-        
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
+
         /* 加载动画 */
         #loadingOverlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg); z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
         }
-        
         .spinner {
-            width: 70px;
-            height: 70px;
-            border: 5px solid rgba(255, 255, 255, 0.3);
+            width: 50px; height: 50px;
+            border: 3px solid var(--border);
             border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s ease-in-out infinite;
+            border-top-color: var(--primary);
+            animation: spin 0.8s linear infinite;
         }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        
-        /* 离线版标识 */
-        .offline-badge {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: #e74c3c;
-            color: white;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            z-index: 10;
-            display: none;
-        }
-        
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* 主容器 */
         .container {
-            max-width: 1000px;
+            max-width: 900px;
             width: 100%;
-            margin: 0 auto;
-        }
-        
-        .card {
-            background-color: rgba(255, 255, 255, 0.92);
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            animation: fadeIn 1s ease-out;
+            animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+            border: 1px solid var(--border);
         }
-        
-        .theme-dark .card {
-            background-color: rgba(30, 30, 40, 0.92);
-            color: #f5f5f5;
-        }
-        
-        @keyframes fadeIn {
+        @keyframes slideUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
+
+        /* 顶部区域 */
         .header {
-            background: linear-gradient(90deg, #2c3e50, #4a6491);
-            color: white;
-            padding: 30px;
+            position: relative;
+            padding: 40px 30px 30px;
             text-align: center;
-            position: relative;
+            border-bottom: 1px solid var(--border);
         }
-        
-        .theme-dark .header {
-            background: linear-gradient(90deg, #1a1a2e, #16213e);
-        }
-        
-        .theme-blue .header {
-            background: linear-gradient(90deg, #1a2a6c, #2c3e50);
-        }
-        
-        .avatar-container {
-            position: relative;
-            width: 160px;
-            height: 160px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            border: 5px solid rgba(255, 255, 255, 0.3);
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            animation: avatarFloat 3s ease-in-out infinite;
-        }
-        
-        @keyframes avatarFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-        
-        .avatar {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-        
-        .avatar-container:hover .avatar {
-            transform: scale(1.05);
-        }
-        
-        .avatar-error {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #3498db, #2ecc71);
-            color: white;
-            font-size: 3rem;
-        }
-        
-        .name {
-            font-size: 2.5rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-            letter-spacing: 1px;
-        }
-        
-        .title {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            font-weight: 300;
-        }
-        
-        /* 控制按钮容器：绝对定位（桌面端） */
-        .header-controls {
+
+        /* 控制按钮栏 */
+        .controls {
             position: absolute;
             top: 20px;
             left: 20px;
@@ -197,820 +108,588 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-        
-        .header-controls-left {
-            display: flex;
+            flex-wrap: wrap;
             gap: 10px;
         }
+        .controls-right { display: flex; gap: 10px; flex-wrap: wrap; }
         
-        .header-controls-right {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .theme-toggle {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 8px 15px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            border: none;
-            color: white;
-            font-family: inherit;
-            min-width: 220px;
-        }
-        
-        .lang-toggle, .download-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 8px 15px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            border: none;
-            color: white;
-            font-family: inherit;
-        }
-        
-        .download-btn.disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        
-        .theme-toggle:hover, .lang-toggle:hover, .download-btn:hover:not(.disabled) {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-        }
-        
-        .theme-icon {
-            font-size: 1rem;
-        }
-        
-        .theme-text {
+        .btn-control {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
             font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            outline: none;
+        }
+        .btn-control:hover { background: var(--border); transform: translateY(-1px); }
+        .btn-control:active { transform: scale(0.96); }
+        .btn-control.disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-control svg { width: 14px; height: 14px; fill: currentColor; }
+
+        /* 头像与信息 */
+        .avatar-wrap {
+            width: 120px;
+            height: 120px;
+            margin: 30px auto 16px;
+            border-radius: 50%;
+            padding: 4px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            box-shadow: 0 8px 20px -8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .avatar-wrap:hover { transform: scale(1.05) translateY(-4px); }
+        .avatar {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--primary-bg);
         }
         
+        .name { font-size: 2rem; font-weight: 750; letter-spacing: -0.5px; }
+        .title {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 呼吸灯 */
+        .pulse {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 0 0 rgba(16,185,129, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16,185,129, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(16,185,129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16,185,129, 0); }
+        }
+
+        /* 内容区域 */
         .content {
             display: flex;
             flex-wrap: wrap;
             padding: 30px;
+            gap: 30px;
         }
-        
-        .theme-dark .content {
-            color: #f5f5f5;
-        }
-        
-        .info-section {
-            flex: 1;
-            min-width: 300px;
-            padding: 20px;
-        }
+        .section { flex: 1; min-width: 300px; display: flex; flex-direction: column; }
         
         .section-title {
-            font-size: 1.5rem;
-            color: #2c3e50;
-            margin-bottom: 25px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
             padding-bottom: 10px;
-            border-bottom: 2px solid #eee;
-            position: relative;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        
-        .theme-dark .section-title {
-            color: #f5f5f5;
-            border-bottom-color: #444;
-        }
-        
-        .section-title:after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 70px;
-            height: 2px;
-            background: #3498db;
-        }
-        
+
+        /* 信息列表 */
+        .info-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
         .info-item {
             display: flex;
             align-items: center;
-            margin-bottom: 20px;
-            padding: 10px;
-            border-radius: 10px;
-            transition: all 0.3s;
+            gap: 16px;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            transition: background 0.2s;
         }
-        
-        .info-item:hover {
-            background-color: rgba(52, 152, 219, 0.05);
-            transform: translateX(5px);
-        }
-        
-        .theme-dark .info-item:hover {
-            background-color: rgba(52, 152, 219, 0.1);
-        }
-        
+        .info-item:hover { background: var(--bg); }
         .info-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #3498db, #2ecc71);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.2rem;
-            margin-right: 15px;
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            display: flex; justify-content: center; align-items: center;
             flex-shrink: 0;
         }
-        
-        .info-content h3 {
-            font-size: 1rem;
-            color: #7f8c8d;
-            margin-bottom: 5px;
+        .info-icon svg { width: 20px; height: 20px; fill: currentColor; }
+        .info-text h3 { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; margin-bottom: 2px; }
+        .info-text p { font-size: 1rem; font-weight: 600; color: var(--text); }
+        .info-text .hidden-info { color: var(--text-faint); font-weight: 500; font-style: italic; }
+
+        /* 开源项目卡片 */
+        .project-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        
-        .theme-dark .info-content h3 {
-            color: #bdc3c7;
+        .project-card:hover { border-color: var(--primary); box-shadow: var(--shadow-hover); }
+        .project-header { display: flex; align-items: center; gap: 14px; }
+        .project-icon {
+            width: 48px; height: 48px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px -2px rgba(59,130,246,0.4);
         }
+        .project-title-wrap h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
+        .project-title-wrap p { font-size: 0.85rem; color: var(--text-muted); }
         
-        .info-content p {
-            font-size: 1.2rem;
-            color: #2c3e50;
+        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .project-tags span {
+            font-size: 0.75rem; padding: 3px 8px; border-radius: 4px;
+            background: var(--card); border: 1px solid var(--border); color: var(--text-muted);
             font-weight: 500;
         }
         
-        .theme-dark .info-content p {
-            color: #f5f5f5;
+        .project-actions { display: flex; gap: 10px; margin-top: 4px; }
+        .btn-project {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+            text-decoration: none; color: var(--text); background: var(--card); border: 1px solid var(--border);
+            transition: all 0.2s;
         }
-        
-        .links-section {
-            flex: 1;
-            min-width: 300px;
-            padding: 20px;
+        .btn-project:hover { background: var(--border); }
+        .btn-project.primary {
+            background: var(--primary); color: white; border-color: var(--primary);
         }
-        
+        .btn-project.primary:hover { background: var(--primary-hover); }
+
+        /* 链接网格 */
         .links-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
         }
-        
-        .link-item {
-            background: white;
-            border-radius: 12px;
-            padding: 20px 15px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s;
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-        }
-        
-        .theme-dark .link-item {
-            background: rgba(40, 40, 50, 0.9);
-            color: #f5f5f5;
-        }
-        
-        .link-item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-        
-        .theme-dark .link-item:hover {
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-        }
-        
-        .link-icon {
-            font-size: 2rem;
-            margin-bottom: 10px;
-            height: 50px;
+        .link-card {
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
         }
-        
-        .link-name {
-            font-weight: 500;
-            color: #2c3e50;
+        .link-card:hover {
+            background: var(--card);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px -8px rgba(59,130,246,0.3);
         }
-        
-        .theme-dark .link-name {
-            color: #f5f5f5;
-        }
-        
-        .link-item.github {
-            border-top: 4px solid #333;
-        }
-        
-        .link-item.bilibili {
-            border-top: 4px solid #fb7299;
-        }
-        
-        .link-item.luogu {
-            border-top: 4px solid #ffa116;
-        }
-        
-        .link-item.website {
-            border-top: 4px solid #3498db;
-        }
-        
-        .hidden-info {
-            color: #95a5a6;
-            font-style: italic;
-        }
-        
-        .theme-dark .hidden-info {
-            color: #7f8c8d;
-        }
-        
-        .flag {
-            margin-left: 8px;
-            font-size: 1.2em;
-        }
-        
+        .link-card svg { width: 28px; height: 28px; }
+
+        /* 页脚 */
         .footer {
             text-align: center;
             padding: 20px;
-            color: #7f8c8d;
-            font-size: 0.9rem;
-            border-top: 1px solid #eee;
-            background: rgba(245, 245, 245, 0.8);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            background: var(--bg);
         }
-        
-        .theme-dark .footer {
-            color: #bdc3c7;
-            border-top-color: #444;
-            background: rgba(30, 30, 40, 0.8);
-        }
-        
-        .pulse {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #2ecc71;
-            margin-right: 8px;
-            animation: pulse 1.5s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
-        }
-        
-        .download-toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #2ecc71;
+
+        /* 离线版标识 */
+        .offline-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--danger);
             color: white;
-            padding: 15px 25px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            z-index: 1000;
-            animation: slideIn 0.5s ease-out;
-            transform: translateY(0);
-            opacity: 1;
-            transition: all 0.3s;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: none;
+            z-index: 10;
         }
-        
-        .download-toast.hide {
-            transform: translateY(100px);
-            opacity: 0;
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, 20px);
+            background: var(--text); color: var(--bg);
+            padding: 12px 24px; border-radius: var(--radius-sm);
+            font-size: 0.9rem; font-weight: 500; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.3);
+            opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 999; display: flex; align-items: center; gap: 8px;
         }
-        
-        .download-toast.error {
-            background: #e74c3c;
-        }
-        
-        @keyframes slideIn {
-            from { transform: translateY(100px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        
-        /* ========= 修复窄屏设备（20:9等）头像与按钮重叠问题 ========= */
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .toast.error { background: var(--danger); color: white; }
+        .toast.success { background: var(--success); color: white; }
+
+        /* 响应式 */
         @media (max-width: 768px) {
-            .content {
-                flex-direction: column;
-                padding: 20px;
+            body { padding: 20px 10px; }
+            .container { border-radius: var(--radius-md); }
+            .controls {
+                position: relative; top: 0; left: 0; right: 0;
+                flex-direction: column; margin-bottom: 10px;
             }
-            
-            .name {
-                font-size: 2rem;
-            }
-            
-            .avatar-container {
-                width: 130px;
-                height: 130px;
-                margin-top: 20px;
-            }
-            
-            .header-controls {
-                position: relative;
-                top: auto;
-                left: auto;
-                right: auto;
-                flex-direction: column;
-                gap: 12px;
-                margin-bottom: 20px;
-            }
-            
-            .header-controls-left,
-            .header-controls-right {
-                width: 100%;
-                justify-content: center;
-            }
-            
-            .header-controls-left {
-                flex-wrap: wrap;
-            }
-            
-            .header-controls-right {
-                flex-wrap: wrap;
-            }
-            
-            .theme-toggle {
-                min-width: auto;
-                padding: 6px 12px;
-                font-size: 0.85rem;
-            }
-            
-            .lang-toggle, .download-btn {
-                padding: 6px 12px;
-                font-size: 0.85rem;
-            }
-            
-            .header {
-                padding-top: 20px;
-                padding-bottom: 20px;
-            }
-            
-            .download-toast {
-                left: 20px;
-                right: 20px;
-                bottom: 20px;
-                justify-content: center;
-            }
-            
-            .offline-badge {
-                top: 10px;
-                left: 10px;
-            }
-            
-            body:has(#offlineBadge[style*="display: block"]) .header {
-                padding-top: 45px;
-            }
-        }
-        
-        @media (min-width: 769px) {
-            .offline-badge {
-                top: 10px;
-                left: 10px;
-            }
-            
-            body:has(#offlineBadge[style*="display: block"]) .header-controls {
-                top: 50px;
-            }
+            .controls-right { width: 100%; justify-content: center; }
+            .avatar-wrap { width: 100px; height: 100px; margin-top: 10px; }
+            .name { font-size: 1.6rem; }
+            .content { padding: 20px; flex-direction: column; gap: 20px; }
+            .offline-badge { top: 10px; left: 10px; }
         }
     </style>
 </head>
-<body class="theme-blue">
+<body>
+
     <div id="loadingOverlay">
         <div class="spinner"></div>
     </div>
-    
-    <div class="offline-badge" id="offlineBadge">离线版</div>
-    
+
     <div class="container">
-        <div class="card">
-            <div class="header">
-                <div class="header-controls">
-                    <div class="header-controls-left">
-                        <div class="theme-toggle" id="themeToggle" title="点击切换主题">
-                            <span class="theme-icon">🖌</span>
-                            <span class="theme-text" data-en="Emoji Current theme: Click to switch theme">Emoji 当前主题：点击切换主题</span>
-                        </div>
-                    </div>
-                    <div class="header-controls-right">
-                        <div class="lang-toggle" id="langToggle">
-                            <span class="flag">🇨🇳</span> <span data-en="中文">中文</span> / <span data-en="English">English</span> <span class="flag">🇺🇸</span>
-                        </div>
-                        <button class="download-btn" id="downloadBtn">
-                            <i class="fas fa-download"></i> <span data-en="Download offline version">下载离线版</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="avatar-container">
-                    <img src="https://mms2.baidu.com/it/u=4244366110,482929212&fm=253&app=120&f=JPEG?w=500&h=500" 
-                         alt="头像" 
-                         class="avatar"
-                         onerror="this.onerror=null; this.src=''; this.classList.add('avatar-error'); this.innerHTML='<i class=\"fas fa-user\"></i>'">
-                </div>
-                <h1 class="name">Gaoxdwqxql</h1>
-                <p class="title"><span class="pulse"></span> <span data-en="Developers & Programming Enthusiasts">开发者 & 编程爱好者</span></p>
-            </div>
+        <div class="header">
+            <div class="offline-badge" id="offlineBadge">离线版</div>
             
-            <div class="content">
-                <div class="info-section">
-                    <h2 class="section-title" data-en="Personal Information">个人信息</h2>
-                    
+            <div class="controls">
+                <div class="controls-left">
+                    <button class="btn-control" id="themeToggle" title="切换主题">
+                        <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3zm0 16c-3.86 0-7-3.14-7-7 0-.13.01-.25.01-.38 1.19 1.49 3.01 2.38 5.03 2.38 3.58 0 6.5-2.92 6.5-6.5 0-.13-.01-.25-.01-.38 1.19 1.49 3.01 2.38 5.03 2.38.13 0 .25-.01.38-.01-.13 3.86-3.14 7-7 7z" fill="currentColor"/></svg>
+                        <span id="themeText">切换主题</span>
+                    </button>
+                </div>
+                <div class="controls-right">
+                    <button class="btn-control" id="langToggle">
+                        <span id="langText">English</span>
+                    </button>
+                    <button class="btn-control" id="downloadBtn">
+                        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" fill="currentColor"/></svg>
+                        <span id="downloadText">下载离线版</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="avatar-wrap">
+                <img src="https://mms2.baidu.com/it/u=4244366110,482929212&fm=253&app=120&f=JPEG?w=500&h=500" 
+                     alt="Avatar" 
+                     class="avatar"
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%2394a3b8\'%3E%3Cpath d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/%3E%3C/svg%3E'">
+            </div>
+            <h1 class="name">Gaoxdwqxql</h1>
+            <p class="title">
+                <span class="pulse"></span> 
+                <span data-zh="开发者 &amp; 编程爱好者" data-en="Developer &amp; Enthusiast">开发者 & 编程爱好者</span>
+            </p>
+        </div>
+
+        <div class="content">
+            <!-- 左侧：个人信息 -->
+            <div class="section">
+                <h2 class="section-title" data-zh="个人信息" data-en="Personal Info">个人信息</h2>
+                <div class="info-list">
                     <div class="info-item">
                         <div class="info-icon">
-                            <i class="fas fa-user"></i>
+                            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                         </div>
-                        <div class="info-content">
-                            <h3 data-en="Nickname">昵称</h3>
+                        <div class="info-text">
+                            <h3 data-zh="昵称" data-en="Nickname">昵称</h3>
                             <p>Gaoxdwqxql</p>
                         </div>
                     </div>
-                    
                     <div class="info-item">
                         <div class="info-icon">
-                            <i class="fas fa-user-tag"></i>
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88C7.55 15.8 9.68 15 12 15s4.45.8 6.14 2.12C16.43 19.18 14.03 20 12 20z"/></svg>
                         </div>
-                        <div class="info-content">
-                            <h3 data-en="Title / Salutation">称呼</h3>
-                            <p><span data-en="Mr. Sun">孙先生</span> <span class="flag">🇨🇳</span></p>
+                        <div class="info-text">
+                            <h3 data-zh="称呼" data-en="Title">称呼</h3>
+                            <p><span data-zh="孙先生" data-en="Mr. Sun">孙先生</span> 🇨🇳</p>
                         </div>
                     </div>
-                    
                     <div class="info-item">
                         <div class="info-icon">
-                            <i class="fas fa-phone"></i>
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         </div>
-                        <div class="info-content">
-                            <h3 data-en="Phone">电话</h3>
-                            <p class="hidden-info" data-en="Hidden">隐藏</p>
+                        <div class="info-text">
+                            <h3 data-zh="邮箱" data-en="Email">邮箱</h3>
+                            <p class="hidden-info" data-zh="隐藏" data-en="Hidden">隐藏</p>
                         </div>
                     </div>
-                    
                     <div class="info-item">
                         <div class="info-icon">
-                            <i class="fas fa-envelope"></i>
+                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
                         </div>
-                        <div class="info-content">
-                            <h3 data-en="Email">邮箱</h3>
-                            <p class="hidden-info" data-en="Hidden">隐藏</p>
-                        </div>
-                    </div>
-                    
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fab fa-weixin"></i>
-                        </div>
-                        <div class="info-content">
-                            <h3 data-en="WeChat">微信</h3>
-                            <p class="hidden-info" data-en="Hidden">隐藏</p>
-                        </div>
-                    </div>
-                    
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <div class="info-content">
-                            <h3 data-en="Website">个人网站</h3>
+                        <div class="info-text">
+                            <h3 data-zh="个人网站" data-en="Website">个人网站</h3>
                             <p>gaoxdwqxql.github.io</p>
                         </div>
                     </div>
                 </div>
-                
-                <div class="info-section links-section">
-                    <h2 class="section-title" data-en="Online Profiles">在线资料</h2>
-                    
-                    <div class="links-grid">
-                        <a href="https://b23.tv/gYgX6im" target="_blank" class="link-item bilibili">
-                            <div class="link-icon">
-                                <i class="fab fa-bilibili" style="color: #fb7299;"></i>
-                            </div>
-                            <div class="link-name">Bilibili</div>
-                        </a>
-                        
-                        <a href="https://www.luogu.com.cn/user/1805189" target="_blank" class="link-item luogu">
-                            <div class="link-icon">
-                                <i class="fas fa-code" style="color: #ffa116;"></i>
-                            </div>
-                            <div class="link-name" data-en="LuoGu">洛谷</div>
-                        </a>
-                        
-                        <a href="https://github.com/Gaoxdwqxql/" target="_blank" class="link-item github">
-                            <div class="link-icon">
-                                <i class="fab fa-github" style="color: #333;"></i>
-                            </div>
-                            <div class="link-name">GitHub</div>
-                        </a>
-                        
-                        <a href="https://author.baidu.com/home?context={&quot;from&quot;:&quot;personal-center&quot;,&quot;uk&quot;:&quot;drewsvpqwP0lJn7WFmUfpQ&quot;,&quot;tab&quot;:&quot;dynamic&quot;}" target="_blank" class="link-item website">
-                            <div class="link-icon">
-                                <img src="https://www.baidu.com/favicon.ico" style="width: 32px; height: 32px;" alt="百度">
-                            </div>
-                            <div class="link-name" data-en="Baidu">百度</div>
-                        </a>
-                    </div>
-                    
-                    <div class="info-item" style="margin-top: 30px;">
-                        <div class="info-icon">
-                            <i class="fas fa-info-circle"></i>
-                        </div>
-                        <div class="info-content">
-                            <h3 data-en="About Me">关于我</h3>
-                            <p data-en="A passionate developer interested in programming, algorithms and open source projects.">热爱编程、算法和开源项目的开发者</p>
-                        </div>
-                    </div>
-                    
+
+                <h2 class="section-title" style="margin-top: 10px;" data-zh="关于我" data-en="About Me">关于我</h2>
+                <div class="info-list">
                     <div class="info-item">
                         <div class="info-icon">
-                            <i class="fas fa-map-marker-alt"></i>
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
                         </div>
-                        <div class="info-content">
-                            <h3 data-en="Location">所在地</h3>
-                            <p data-en="China">中国 <span class="flag">🇨🇳</span></p>
+                        <div class="info-text">
+                            <h3 data-zh="简介" data-en="Bio">简介</h3>
+                            <p style="font-size: 0.9rem; font-weight: 500;" data-zh="热爱编程、算法和开源项目的开发者。" data-en="A developer passionate about coding, algorithms, and open source.">热爱编程、算法和开源项目的开发者。</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        </div>
+                        <div class="info-text">
+                            <h3 data-zh="所在地" data-en="Location">所在地</h3>
+                            <p data-zh="中国 🇨🇳" data-en="China 🇨🇳">中国 🇨🇳</p>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <div class="footer">
-                <p data-en="Last updated: January 2026 | Designed with ❤️">最后更新：2026年1月 | 用心设计 <span style="color: #e74c3c;">❤️</span></p>
-                <p style="margin-top: 5px; font-size: 0.8rem;" data-en="Click the 'Offline Version' button to download this page">点击"离线版"按钮可下载此页面</p>
+
+            <!-- 右侧：项目与在线资料 -->
+            <div class="section">
+                <h2 class="section-title" data-zh="开源项目" data-en="Open Source">开源项目</h2>
+                
+                <!-- PlainPad 展示卡片 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">📝</div>
+                        <div class="project-title-wrap">
+                            <h3>PlainPad</h3>
+                            <p data-zh="轻量、离线、极简的 Android 纯文本编辑器" data-en="Lightweight, offline, minimalist Android text editor">轻量、离线、极简的 Android 纯文本编辑器</p>
+                        </div>
+                    </div>
+                    <div class="project-tags">
+                        <span data-zh="无广告 / 无网权" data-en="No Ads / No Permissions">无广告 / 无网权</span>
+                        <span data-zh="AES-256 加密" data-en="AES-256 Encrypted">AES-256 加密</span>
+                        <span data-zh="100MB 大文件" data-en="100MB Large Files">100MB 大文件</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://sunwe.dpdns.org/app/PlainPad/" target="_blank" class="btn-project primary">
+                            <span data-zh="官方网站" data-en="Website">官方网站</span>
+                        </a>
+                        <a href="https://github.com/Gaoxdwqxql/PlainPad" target="_blank" class="btn-project">
+                            <svg viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <h2 class="section-title" style="margin-top: 10px;" data-zh="在线资料" data-en="Online Profiles">在线资料</h2>
+                <div class="links-grid">
+                    <a href="https://github.com/Gaoxdwqxql/" target="_blank" class="link-card">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="#333"/></svg>
+                        GitHub
+                    </a>
+                    <a href="https://b23.tv/gYgX6im" target="_blank" class="link-card">
+                        <svg viewBox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z" fill="#fb7299"/></svg>
+                        Bilibili
+                    </a>
+                    <a href="https://www.luogu.com.cn/user/1805189" target="_blank" class="link-card">
+                        <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z" fill="#ffa116"/></svg>
+                        洛谷
+                    </a>
+                    <a href="https://author.baidu.com/home?context={&quot;from&quot;:&quot;personal-center&quot;,&quot;uk&quot;:&quot;drewsvpqwP0lJn7WFmUfpQ&quot;,&quot;tab&quot;:&quot;dynamic&quot;}" target="_blank" class="link-card">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="#3b82f6"/></svg>
+                        百度
+                    </a>
+                </div>
             </div>
+        </div>
+
+        <div class="footer">
+            <p data-zh="最后更新：2026年1月 | 用心设计 ❤️" data-en="Last updated: Jan 2026 | Designed with ❤️">最后更新：2026年1月 | 用心设计 ❤️</p>
         </div>
     </div>
 
-    <div id="downloadToast" class="download-toast" style="display: none;">
-        <i class="fas fa-check-circle"></i>
-        <span id="toastMessage">离线版下载中...</span>
-    </div>
+    <div id="toast" class="toast"></div>
 
     <script>
-        // 加载动画控制
-        window.addEventListener('load', function() {
+        // ==================== 1. 加载动画隐藏 ====================
+        window.addEventListener('load', () => {
             setTimeout(() => {
                 const overlay = document.getElementById('loadingOverlay');
                 if (overlay) {
                     overlay.style.opacity = '0';
                     overlay.style.visibility = 'hidden';
                 }
-            }, 500);
+            }, 300);
+        });
+
+        // ==================== 2. 通用工具 ====================
+        const $ = s => document.querySelector(s);
+        
+        function showToast(msg, type = 'info') {
+            const el = $('#toast');
+            el.textContent = msg;
+            el.className = `toast show ${type}`;
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                el.classList.remove('show');
+            }, 2500);
+        }
+
+        // ==================== 3. 主题切换逻辑 ====================
+        const themes = ['auto', 'light', 'dark'];
+        let currentThemeIndex = 0;
+        
+        function applyTheme(theme) {
+            const root = document.documentElement;
+            if (theme === 'auto') {
+                root.style.removeProperty('--bg');
+                root.style.removeProperty('--card');
+                root.style.removeProperty('--border');
+                root.style.removeProperty('--text');
+                root.style.removeProperty('--text-muted');
+                root.style.removeProperty('--text-faint');
+                root.style.removeProperty('--primary');
+                root.style.removeProperty('--primary-hover');
+                root.style.removeProperty('--primary-bg');
+                root.style.removeProperty('--shadow-card');
+                root.style.removeProperty('--shadow-hover');
+                $('#themeText').textContent = '跟随系统';
+            } else if (theme === 'light') {
+                root.style.setProperty('--bg', '#f6f8fc');
+                root.style.setProperty('--card', '#ffffff');
+                root.style.setProperty('--border', '#e5eaf2');
+                root.style.setProperty('--text', '#16213a');
+                root.style.setProperty('--text-muted', '#6b7891');
+                root.style.setProperty('--text-faint', '#9aa7bd');
+                root.style.setProperty('--primary', '#3b82f6');
+                root.style.setProperty('--primary-hover', '#2563eb');
+                root.style.setProperty('--primary-bg', '#eff6ff');
+                root.style.setProperty('--shadow-card', '0 10px 30px -10px rgba(0,0,0,0.05)');
+                root.style.setProperty('--shadow-hover', '0 15px 35px -10px rgba(0,0,0,0.1)');
+                $('#themeText').textContent = '浅色模式';
+            } else if (theme === 'dark') {
+                root.style.setProperty('--bg', '#0f172a');
+                root.style.setProperty('--card', '#1e293b');
+                root.style.setProperty('--border', '#334155');
+                root.style.setProperty('--text', '#f8fafc');
+                root.style.setProperty('--text-muted', '#94a3b8');
+                root.style.setProperty('--text-faint', '#64748b');
+                root.style.setProperty('--primary', '#60a5fa');
+                root.style.setProperty('--primary-hover', '#3b82f6');
+                root.style.setProperty('--primary-bg', 'rgba(59,130,246,0.15)');
+                root.style.setProperty('--shadow-card', '0 10px 30px -10px rgba(0,0,0,0.3)');
+                root.style.setProperty('--shadow-hover', '0 15px 35px -10px rgba(0,0,0,0.5)');
+                $('#themeText').textContent = '深色模式';
+            }
+            localStorage.setItem('theme', theme);
+        }
+
+        $('#themeToggle').addEventListener('click', () => {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            applyTheme(themes[currentThemeIndex]);
         });
         
-        // 主题切换功能
-        const themeToggle = document.getElementById('themeToggle');
-        const themes = ['theme-light', 'theme-dark', 'theme-blue'];
-        let currentThemeIndex = 2;
-        
-        const savedTheme = localStorage.getItem('preferredTheme');
-        if (savedTheme && themes.includes(savedTheme)) {
-            document.body.className = savedTheme;
-            currentThemeIndex = themes.indexOf(savedTheme);
-        }
-        
-        function updateThemeButton() {
-            const themeText = themeToggle.querySelector('.theme-text');
-            const currentTheme = document.body.className;
-            const isEnglish = localStorage.getItem('preferredLanguage') === 'en';
-            
-            if (currentTheme === 'theme-light') {
-                themeToggle.title = '当前：浅色主题 (点击切换)';
-                themeText.textContent = isEnglish ? '☀️ Current theme: Light (Click to switch)' : '☀️ 当前主题：浅色 (点击切换)';
-            } else if (currentTheme === 'theme-dark') {
-                themeToggle.title = '当前：深色主题 (点击切换)';
-                themeText.textContent = isEnglish ? '🌙 Current theme: Dark (Click to switch)' : '🌙 当前主题：深色 (点击切换)';
-            } else {
-                themeToggle.title = '当前：渐变主题 (点击切换)';
-                themeText.textContent = isEnglish ? '🎨 Current theme: Gradient (Click to switch)' : '🎨 当前主题：渐变 (点击切换)';
-            }
-        }
-        
-        if (themeToggle) {
-            themeToggle.addEventListener('click', () => {
-                currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-                const newTheme = themes[currentThemeIndex];
-                document.body.className = newTheme;
-                localStorage.setItem('preferredTheme', newTheme);
-                updateThemeButton();
-            });
-            updateThemeButton();
-        }
-        
-        // 中英文切换
-        const langToggle = document.getElementById('langToggle');
-        let isEnglish = false;
-        
-        const savedLang = localStorage.getItem('preferredLanguage');
-        if (savedLang === 'en') {
-            isEnglish = true;
-            updateLanguage();
-        }
-        
-        if (langToggle) {
-            langToggle.addEventListener('click', () => {
-                isEnglish = !isEnglish;
-                updateLanguage();
-                localStorage.setItem('preferredLanguage', isEnglish ? 'en' : 'zh');
-                updateThemeButton();
-            });
-        }
+        // 初始化主题
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        currentThemeIndex = themes.indexOf(savedTheme);
+        if (currentThemeIndex === -1) currentThemeIndex = 0;
+        applyTheme(themes[currentThemeIndex]);
+
+        // ==================== 4. 语言切换逻辑 ====================
+        let isEnglish = localStorage.getItem('lang') === 'en';
         
         function updateLanguage() {
-            const elements = document.querySelectorAll('[data-en]');
-            elements.forEach(element => {
-                if (isEnglish) {
-                    const originalText = element.textContent;
-                    if (!element.hasAttribute('data-zh')) {
-                        element.setAttribute('data-zh', originalText);
-                    }
-                    const enText = element.getAttribute('data-en');
-                    if (enText && enText !== originalText) {
-                        element.textContent = enText;
-                    }
-                } else {
-                    if (element.hasAttribute('data-zh')) {
-                        element.textContent = element.getAttribute('data-zh');
-                        element.removeAttribute('data-zh');
-                    }
-                }
+            document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+                el.textContent = isEnglish ? el.dataset.en : el.dataset.zh;
             });
-            
-            if (langToggle) {
-                if (isEnglish) {
-                    langToggle.innerHTML = '<span class="flag">🇺🇸</span> English / <span data-en="中文">中文</span> <span class="flag">🇨🇳</span>';
-                } else {
-                    langToggle.innerHTML = '<span class="flag">🇨🇳</span> <span data-en="中文">中文</span> / English <span class="flag">🇺🇸</span>';
-                }
-                // 重新绑定翻译属性（简单重新初始化）
-                const spans = langToggle.querySelectorAll('[data-en]');
-                spans.forEach(span => {
-                    if (isEnglish) {
-                        if (span.textContent === '中文') span.setAttribute('data-en', 'Chinese');
-                    } else {
-                        span.setAttribute('data-en', 'Chinese');
-                    }
-                });
-            }
+            $('#langText').textContent = isEnglish ? '中文' : 'English';
+            document.documentElement.lang = isEnglish ? 'en' : 'zh-CN';
         }
         
-        // 头像点击效果
-        const avatar = document.querySelector('.avatar');
-        if (avatar) {
-            avatar.addEventListener('click', function() {
-                this.style.transform = 'scale(1.1)';
-                setTimeout(() => {
-                    this.style.transform = 'scale(1)';
-                }, 300);
-            });
-        }
+        $('#langToggle').addEventListener('click', () => {
+            isEnglish = !isEnglish;
+            localStorage.setItem('lang', isEnglish ? 'en' : 'zh');
+            updateLanguage();
+        });
         
-        // 下载离线版功能 (修复：保留按钮但禁用重复下载)
-        const downloadBtn = document.getElementById('downloadBtn');
-        const downloadToast = document.getElementById('downloadToast');
-        const toastMessage = document.getElementById('toastMessage');
-        const offlineBadge = document.getElementById('offlineBadge');
+        // 初始化语言
+        updateLanguage();
+
+        // ==================== 5. 离线版下载逻辑 ====================
+        const downloadBtn = $('#downloadBtn');
+        const downloadText = $('#downloadText');
+        const offlineBadge = $('#offlineBadge');
         
-        // 检测是否已经是离线版（通过URL参数或标识）
-        const isOfflineVersion = window.location.search.includes('offline=true') || 
-                                 document.body.getAttribute('data-offline') === 'true';
-        
-        if (isOfflineVersion && offlineBadge) {
+        // 检测是否为离线版
+        const isOfflineVersion = new URLSearchParams(window.location.search).has('offline');
+
+        if (isOfflineVersion) {
             offlineBadge.style.display = 'block';
-            if (downloadBtn) {
-                downloadBtn.disabled = true;
-                downloadBtn.classList.add('disabled');
-                downloadBtn.innerHTML = '<i class="fas fa-ban"></i> <span>已是离线版</span>';
-                downloadBtn.title = '当前已是离线版本，无需再次下载';
-            }
-        }
-        
-        // 确保下载按钮只在非离线版时工作
-        if (downloadBtn && !isOfflineVersion) {
-            downloadBtn.addEventListener('click', downloadOfflineVersion);
-            downloadBtn.title = "下载离线版 (快捷键: Alt+D)";
-        } else if (downloadBtn && isOfflineVersion) {
-            downloadBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                showDownloadToast('已是离线版，无需重复下载', '#e67e22', false);
+            downloadBtn.disabled = true;
+            downloadBtn.classList.add('disabled');
+            downloadText.textContent = '已是离线版';
+            downloadBtn.title = '当前已是离线版本，无需下载';
+        } else {
+            downloadBtn.addEventListener('click', () => {
+                showToast('正在准备离线文件...', 'info');
+                
+                setTimeout(() => {
+                    try {
+                        // 克隆当前文档
+                        const clone = document.documentElement.cloneNode(true);
+                        
+                        // 修改离线状态标记
+                        const cloneBadge = clone.querySelector('#offlineBadge');
+                        if (cloneBadge) cloneBadge.style.display = 'block';
+                        
+                        // 修改下载按钮状态
+                        const cloneBtn = clone.querySelector('#downloadBtn');
+                        if (cloneBtn) {
+                            cloneBtn.disabled = true;
+                            cloneBtn.classList.add('disabled');
+                            cloneBtn.querySelector('#downloadText').textContent = '已是离线版';
+                            cloneBtn.removeAttribute('onclick');
+                        }
+
+                        // 隐藏加载遮罩（防止打开离线版时一直转圈）
+                        const cloneOverlay = clone.querySelector('#loadingOverlay');
+                        if (cloneOverlay) cloneOverlay.remove();
+
+                        // 生成 HTML 字符串
+                        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+                        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                        const url = URL.createObjectURL(blob);
+                        
+                        // 触发下载
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `Gaoxdwqxql_Home_Offline_${new Date().toISOString().split('T')[0]}.html`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                        showToast('下载成功！', 'success');
+                    } catch (e) {
+                        console.error(e);
+                        showToast('生成失败，请重试', 'error');
+                    }
+                }, 500);
             });
         }
-        
-        async function downloadOfflineVersion() {
-            showDownloadToast('正在准备离线版...', '#2ecc71');
-            
-            try {
-                // 获取当前页面的完整HTML
-                let htmlContent = document.documentElement.outerHTML;
-                
-                // 修改标识：添加离线版标记，但不删除任何按钮
-                // 方案：在保存的HTML中，将下载按钮替换为不可用状态，并添加离线版标识样式
-                const tempDiv = document.createElement('div');
-                tempDiv.innerHTML = htmlContent;
-                
-                // 1. 显示离线版标识
-                const badge = tempDiv.querySelector('#offlineBadge');
-                if (badge) badge.style.display = 'block';
-                
-                // 2. 修改下载按钮为禁用状态，并改变文字
-                const dlBtn = tempDiv.querySelector('#downloadBtn');
-                if (dlBtn) {
-                    dlBtn.disabled = true;
-                    dlBtn.classList.add('disabled');
-                    dlBtn.innerHTML = '<i class="fas fa-ban"></i> <span>已是离线版</span>';
-                    // 移除原有的事件监听（通过替换克隆实现，新HTML中不会有原始监听器）
-                }
-                
-                // 3. 修改脚本：确保离线版中下载按钮不会再次触发下载（通过重写相关函数）
-                const scripts = tempDiv.querySelectorAll('script');
-                scripts.forEach(script => {
-                    if (script.textContent.includes('downloadOfflineVersion')) {
-                        // 替换函数内容，使其失效
-                        let newScriptContent = script.textContent.replace(
-                            /function downloadOfflineVersion\(\)\s*\{[\s\S]*?\}/,
-                            `function downloadOfflineVersion() { 
-                                showDownloadToast('已是离线版，无需重复下载', '#e67e22', false);
-                            }`
-                        );
-                        // 同时确保检测离线版本的代码正确运行
-                        if (!newScriptContent.includes('isOfflineVersion')) {
-                            newScriptContent = `const isOfflineVersion = true;\n` + newScriptContent;
-                        }
-                        script.textContent = newScriptContent;
-                    }
-                });
-                
-                const modifiedHtml = tempDiv.innerHTML;
-                const blob = new Blob([modifiedHtml], { type: 'text/html' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `Gaoxdwqxql_个人主页_离线版_${new Date().toISOString().split('T')[0]}.html`;
-                
-                showDownloadToast('离线版准备完成，开始下载...', '#2ecc71');
-                document.body.appendChild(a);
-                a.click();
-                
-                setTimeout(() => {
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                    setTimeout(() => {
-                        showDownloadToast('下载完成！文件已保存', '#27ae60');
-                    }, 500);
-                }, 100);
-                
-            } catch (error) {
-                console.error('生成离线版时出错:', error);
-                showDownloadToast('生成离线版时出错，请重试', '#e74c3c', true);
+
+        // 快捷键：Alt + D 下载
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && e.key.toLowerCase() === 'd' && !isOfflineVersion) {
+                e.preventDefault();
+                downloadBtn.click();
             }
-        }
-        
-        function showDownloadToast(message, color, isError = false) {
-            if (!toastMessage || !downloadToast) return;
-            toastMessage.textContent = message;
-            downloadToast.style.display = 'flex';
-            downloadToast.style.background = color;
-            
-            if (isError) {
-                downloadToast.classList.add('error');
-            } else {
-                downloadToast.classList.remove('error');
-            }
-            
-            downloadToast.classList.remove('hide');
-            
-            setTimeout(() => {
-                downloadToast.classList.add('hide');
-                setTimeout(() => {
-                    downloadToast.style.display = 'none';
-                }, 500);
-            }, 3000);
-        }
-        
-        document.addEventListener('keydown', function(event) {
-            if (event.altKey && event.key === 'd' && downloadBtn && !downloadBtn.disabled && !isOfflineVersion) {
-                event.preventDefault();
-                downloadOfflineVersion();
-            }
-        });
-        
-        // 错误处理
-        window.addEventListener('error', function(event) {
-            console.error('全局错误:', event.error);
-        });
-        
-        window.addEventListener('unhandledrejection', function(event) {
-            console.error('未处理的Promise错误:', event.reason);
         });
     </script>
 </body>
